@@ -135,6 +135,10 @@ class MusicService : MediaLibraryService() {
             // while playing with the screen off (needs WAKE_LOCK). Only held
             // during playback — released on pause/stop.
             .setWakeMode(C.WAKE_MODE_NETWORK)
+            // Pause when the audio output goes away — a Bluetooth speaker or
+            // headphones switched off or unplugged — instead of carrying on
+            // out of the phone's own speaker.
+            .setHandleAudioBecomingNoisy(true)
             .setMediaSourceFactory(
                 androidx.media3.exoplayer.source.DefaultMediaSourceFactory(
                     buildCachingDataSourceFactory()
