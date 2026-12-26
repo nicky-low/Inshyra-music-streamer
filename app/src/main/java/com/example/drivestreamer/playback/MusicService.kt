@@ -138,6 +138,10 @@ class MusicService : MediaLibraryService() {
             // Pause when the audio output goes away — a Bluetooth speaker or
             // headphones switched off or unplugged — instead of carrying on
             // out of the phone's own speaker.
+            .setHandleAudioBecomingNoisy(true) 
+            // Pause when the audio output goes away — a Bluetooth speaker or
+            // headphones switched off or unplugged — instead of carrying on
+            // out of the phone's own speaker.
             .setHandleAudioBecomingNoisy(true)
             .setMediaSourceFactory(
                 androidx.media3.exoplayer.source.DefaultMediaSourceFactory(
